@@ -1,23 +1,79 @@
 h1. Where's it from
 
+Corpus samples contain output returned from Rails server logs during periods when the PR bot is active in a channel where GitHub is also subscribed & active.
+
+Matching the output allows us to decompose the components returned by the GitHub bot and build rules for processing its content.
+
 h1. Examples
 
 h2. Closing a PR
 
+!corpus-pr-close.png!
+
 bc. D, [2018-04-29T04:32:57.550532 #5049] DEBUG -- Slack::RealTime::Concurrency::Celluloid::Socket#handle_read: ?~?{
-  "type":"message","user":"U9R0BACE5","text":"","bot_id":"B9SJ3LPRD","team":"T15709D6F","attachments":[
-    {"fallback":"[jontec\/jira-smart-commit-test] #1 Introduce PR for updates to readme",
+  "type":"message","user":"U9R0BACE5","text":"","bot_id":"B9SJ3LPRD","team":"T15709D6F",
+  "attachments": [{
+    "fallback":"[jontec\/jira-smart-commit-test] #1 Introduce PR for updates to readme",
     "pretext":"Pull request merged by jontec",
     "title":"#1 Introduce PR for updates to readme",
     "footer":"<https:\/\/github.com\/jontec\/jira-smart-commit-test|jontec\/jira-smart-commit-test>",
     "id":1,
     "title_link":"https:\/\/github.com\/jontec\/jira-smart-commit-test\/pull\/1",
     "footer_icon":"https:\/\/assets-cdn.github.com\/favicon.ico",
-    "ts":1521258268,"color":"6f42c1","mrkdwn_in":["text"]}],
+    "ts":1521258268,"color":"6f42c1","mrkdwn_in":["text"]
+  }],
+  "channel":"C90EVF10E","event_ts":"1525001577.000052","ts":"1525001577.000052"
+}
+D, [2018-04-29T04:32:57.550686 #5049] DEBUG -- SlackRubyBot::Client#run_loop: WebSocket::Driver::MessageEvent,{
+  "type":"message","user":"U9R0BACE5","text":"","bot_id":"B9SJ3LPRD","team":"T15709D6F",
+    "attachments":[{
+      "fallback":"[jontec\/jira-smart-commit-test] #1 Introduce PR for updates to readme",
+      "pretext":"Pull request merged by jontec","title":"#1 Introduce PR for updates to readme",
+      "footer":"<https:\/\/github.com\/jontec\/jira-smart-commit-test|jontec\/jira-smart-commit-test>",
+      "id":1,
+      "title_link":"https:\/\/github.com\/jontec\/jira-smart-commit-test\/pull\/1",
+      "footer_icon":"https:\/\/assets-cdn.github.com\/favicon.ico","ts":1521258268,
+      "color":"6f42c1","mrkdwn_in":["text"]
+    }],
   "channel":"C90EVF10E","event_ts":"1525001577.000052","ts":"1525001577.000052"}
 
-bc. D, [2018-04-29T04:32:57.550686 #5049] DEBUG -- SlackRubyBot::Client#run_loop: WebSocket::Driver::MessageEvent, {"type":"message","user":"U9R0BACE5","text":"","bot_id":"B9SJ3LPRD","team":"T15709D6F","attachments":[{"fallback":"[jontec\/jira-smart-commit-test] #1 Introduce PR for updates to readme","pretext":"Pull request merged by jontec","title":"#1 Introduce PR for updates to readme","footer":"<https:\/\/github.com\/jontec\/jira-smart-commit-test|jontec\/jira-smart-commit-test>","id":1,"title_link":"https:\/\/github.com\/jontec\/jira-smart-commit-test\/pull\/1","footer_icon":"https:\/\/assets-cdn.github.com\/favicon.ico","ts":1521258268,"color":"6f42c1","mrkdwn_in":["text"]}],"channel":"C90EVF10E","event_ts":"1525001577.000052","ts":"1525001577.000052"}
-D, [2018-04-29T04:32:57.551328 #5049] DEBUG -- SlackRubyBot::Client#dispatch: attachments=[#<Slack::Messages::Message color="6f42c1" fallback="[jontec/jira-smart-commit-test] #1 Introduce PR for updates to readme" footer="<https://github.com/jontec/jira-smart-commit-test|jontec/jira-smart-commit-test>" footer_icon="https://assets-cdn.github.com/favicon.ico" id=1 mrkdwn_in=#<Hashie::Array ["text"]> pretext="Pull request merged by jontec" title="#1 Introduce PR for updates to readme" title_link="https://github.com/jontec/jira-smart-commit-test/pull/1" ts=1521258268>], bot_id=B9SJ3LPRD, channel=C90EVF10E, event_ts=1525001577.000052, team=T15709D6F, text=, ts=1525001577.000052, type=message, user=U9R0BACE5
-D, [2018-04-29T04:32:58.046320 #5049] DEBUG -- Slack::RealTime::Concurrency::Cel{"type":"message","user":"U9R0BACE5","text":"","bot_id":"B9SJ3LPRD","team":"T15709D6F","attachments":[{"author_name":"jontec","fallback":"[jontec\/jira-smart-commit-test] <https:\/\/github.com\/jontec\/jira-smart-commit-test\/compare\/15904afee0df...8baa5117041e|2 new commits> pushed to <https:\/\/github.com\/jontec\/jira-smart-commit-test\/tree\/master|`master`>","text":"*<https:\/\/github.com\/jontec\/jira-smart-commit-test\/compare\/15904afee0df...8baa5117041e|2 new commits> pushed to <https:\/\/github.com\/jontec\/jira-smart-commit-test\/tree\/master|`master`>*\n<https:\/\/github.com\/jontec\/jira-smart-commit-test\/commit\/516bd4f596f886947d37c8653446dcc52536afd5|`516bd4f5`> - Introduce PR for updates to readme\n<https:\/\/github.com\/jontec\/jira-smart-commit-test\/commit\/8baa5117041e379a6f7ceec8c6907396f6b21a5d|`8baa5117`> - Merge pull request #1 from jontec\/new_branch","footer":"<https:\/\/github.com\/jontec\/jira-smart-commit-test|jontec\/jira-smart-commit-test>","id":1,"author_link":"https:\/\/github.com\/jontec","author_icon":"https:\/\/avatars1.githubusercontent.com\/u\/1088156?v=4","footer_icon":"https:\/\/assets-cdn.github.com\/favicon.ico","color":"24292f","mrkdwn_in":["text"]}],"channel":"C90EVF10E","event_ts":"1525001577.000095","ts":"1525001577.000095"}
-D, [2018-04-29T04:32:58.046648 #5049] DEBUG -- SlackRubyBot::Client#run_loop: WebSocket::Driver::MessageEvent, {"type":"message","user":"U9R0BACE5","text":"","bot_id":"B9SJ3LPRD","team":"T15709D6F","attachments":[{"author_name":"jontec","fallback":"[jontec\/jira-smart-commit-test] <https:\/\/github.com\/jontec\/jira-smart-commit-test\/compare\/15904afee0df...8baa5117041e|2 new commits> pushed to <https:\/\/github.com\/jontec\/jira-smart-commit-test\/tree\/master|`master`>","text":"*<https:\/\/github.com\/jontec\/jira-smart-commit-test\/compare\/15904afee0df...8baa5117041e|2 new commits> pushed to <https:\/\/github.com\/jontec\/jira-smart-commit-test\/tree\/master|`master`>*\n<https:\/\/github.com\/jontec\/jira-smart-commit-test\/commit\/516bd4f596f886947d37c8653446dcc52536afd5|`516bd4f5`> - Introduce PR for updates to readme\n<https:\/\/github.com\/jontec\/jira-smart-commit-test\/commit\/8baa5117041e379a6f7ceec8c6907396f6b21a5d|`8baa5117`> - Merge pull request #1 from jontec\/new_branch","footer":"<https:\/\/github.com\/jontec\/jira-smart-commit-test|jontec\/jira-smart-commit-test>","id":1,"author_link":"https:\/\/github.com\/jontec","author_icon":"https:\/\/avatars1.githubusercontent.com\/u\/1088156?v=4","footer_icon":"https:\/\/assets-cdn.github.com\/favicon.ico","color":"24292f","mrkdwn_in":["text"]}],"channel":"C90EVF10E","event_ts":"1525001577.000095","ts":"1525001577.000095"}
-D, [2018-04-29T04:32:58.047383 #5049] DEBUG -- SlackRubyBot::Client#dispatch: attachments=[#<Slack::Messages::Message author_icon="https://avatars1.githubusercontent.com/u/1088156?v=4" author_link="https://github.com/jontec" author_name="jontec" color="24292f" fallback="[jontec/jira-smart-commit-test] <https://github.com/jontec/jira-smart-commit-test/compare/15904afee0df...8baa5117041e|2 new commits> pushed to <https://github.com/jontec/jira-smart-commit-test/tree/master|`master`>" footer="<https://github.com/jontec/jira-smart-commit-test|jontec/jira-smart-commit-test>" footer_icon="https://assets-cdn.github.com/favicon.ico" id=1 mrkdwn_in=#<Hashie::Array ["text"]> text="*<https://github.com/jontec/jira-smart-commit-test/compare/15904afee0df...8baa5117041e|2 new commits> pushed to <https://github.com/jontec/jira-smart-commit-test/tree/master|`master`>*\n<https://github.com/jontec/jira-smart-commit-test/commit/516bd4f596f886947d37c8653446dcc52536afd5|`516bd4f5`> - Introduce PR for updates to readme\n<https://github.com/jontec/jira-smart-commit-test/commit/8baa5117041e379a6f7ceec8c6907396f6b21a5d|`8baa5117`> - Merge pull request #1 from jontec/new_branch">], bot_id=B9SJ3LPRD, channel=C90EVF10E, event_ts=1525001577.000095, team=T15709D6F, text=, ts=1525001577.000095, type=message, user=U9R0BACE5
+D, [2018-04-29T04:32:57.551328 #5049] DEBUG -- SlackRubyBot::Client#dispatch:
+  attachments=[#<Slack::Messages::Message color="6f42c1"
+    fallback="[jontec/jira-smart-commit-test] #1 Introduce PR for updates to readme"
+    footer="<https://github.com/jontec/jira-smart-commit-test|jontec/jira-smart-commit-test>"
+    footer_icon="https://assets-cdn.github.com/favicon.ico" id=1 mrkdwn_in=#<Hashie::Array ["text"]>
+    pretext="Pull request merged by jontec" title="#1 Introduce PR for updates to readme"
+    title_link="https://github.com/jontec/jira-smart-commit-test/pull/1" ts=1521258268>
+  ],
+  bot_id=B9SJ3LPRD, channel=C90EVF10E, event_ts=1525001577.000052, team=T15709D6F, text=, ts=1525001577.000052, type=message, user=U9R0BACE5
+
+!corpus-pr-close-commit-summary.png!
+
+bc. D, [2018-04-29T04:32:58.046320 #5049] DEBUG -- Slack::RealTime::Concurrency::Cel{
+  "type":"message","user":"U9R0BACE5","text":"","bot_id":"B9SJ3LPRD","team":"T15709D6F",
+  "attachments":[{
+    "author_name":"jontec",
+    "fallback":"[jontec\/jira-smart-commit-test] <https:\/\/github.com\/jontec\/jira-smart-commit-test\/compare\/15904afee0df...8baa5117041e|2 new commits> pushed to <https:\/\/github.com\/jontec\/jira-smart-commit-test\/tree\/master|`master`>",
+    "text":"*<https:\/\/github.com\/jontec\/jira-smart-commit-test\/compare\/15904afee0df...8baa5117041e|2 new commits> pushed to <https:\/\/github.com\/jontec\/jira-smart-commit-test\/tree\/master|`master`>*\n<https:\/\/github.com\/jontec\/jira-smart-commit-test\/commit\/516bd4f596f886947d37c8653446dcc52536afd5|`516bd4f5`> - Introduce PR for updates to readme\n<https:\/\/github.com\/jontec\/jira-smart-commit-test\/commit\/8baa5117041e379a6f7ceec8c6907396f6b21a5d|`8baa5117`> - Merge pull request #1 from jontec\/new_branch",
+    "footer":"<https:\/\/github.com\/jontec\/jira-smart-commit-test|jontec\/jira-smart-commit-test>",
+    "id":1,
+    "author_link":"https:\/\/github.com\/jontec",
+    "author_icon":"https:\/\/avatars1.githubusercontent.com\/u\/1088156?v=4",
+    "footer_icon":"https:\/\/assets-cdn.github.com\/favicon.ico",
+    "color":"24292f","mrkdwn_in":["text"]
+  }],
+  "channel":"C90EVF10E","event_ts":"1525001577.000095","ts":"1525001577.000095"}
+D, [2018-04-29T04:32:58.046648 #5049] DEBUG -- SlackRubyBot::Client#run_loop: WebSocket::Driver::MessageEvent [...]
+D, [2018-04-29T04:32:58.047383 #5049] DEBUG -- SlackRubyBot::Client#dispatch:
+  attachments=[#<Slack::Messages::Message
+    author_icon="https://avatars1.githubusercontent.com/u/1088156?v=4"
+    author_link="https://github.com/jontec"
+    author_name="jontec"
+    color="24292f"
+    fallback="[jontec/jira-smart-commit-test] <https://github.com/jontec/jira-smart-commit-test/compare/15904afee0df...8baa5117041e|2 new commits> pushed to <https://github.com/jontec/jira-smart-commit-test/tree/master|`master`>"
+    footer="<https://github.com/jontec/jira-smart-commit-test|jontec/jira-smart-commit-test>"
+    footer_icon="https://assets-cdn.github.com/favicon.ico"
+    id=1 mrkdwn_in=#<Hashie::Array ["text"]>
+    text="*<https://github.com/jontec/jira-smart-commit-test/compare/15904afee0df...8baa5117041e|2 new commits> pushed to <https://github.com/jontec/jira-smart-commit-test/tree/master|`master`>*\n<https://github.com/jontec/jira-smart-commit-test/commit/516bd4f596f886947d37c8653446dcc52536afd5|`516bd4f5`> - Introduce PR for updates to readme\n<https://github.com/jontec/jira-smart-commit-test/commit/8baa5117041e379a6f7ceec8c6907396f6b21a5d|`8baa5117`> - Merge pull request #1 from jontec/new_branch">
+  ],
+  bot_id=B9SJ3LPRD, channel=C90EVF10E, event_ts=1525001577.000095, team=T15709D6F, text=, ts=1525001577.000095, type=message, user=U9R0BACE5
