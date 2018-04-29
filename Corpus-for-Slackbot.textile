@@ -36,7 +36,6 @@ D, [2018-04-29T04:32:57.550686 #5049] DEBUG -- SlackRubyBot::Client#run_loop: We
       "color":"6f42c1","mrkdwn_in":["text"]
     }],
   "channel":"C90EVF10E","event_ts":"1525001577.000052","ts":"1525001577.000052"}
-
 D, [2018-04-29T04:32:57.551328 #5049] DEBUG -- SlackRubyBot::Client#dispatch:
   attachments=[#<Slack::Messages::Message color="6f42c1"
     fallback="[jontec/jira-smart-commit-test] #1 Introduce PR for updates to readme"
